@@ -1,0 +1,18 @@
+
+ılk yaptığım sey :
+- Supabase sitesinde yeni bir PostgreSQL projesi açtım.
+- Project Settings -> API kısmından SUPABASE_URL ve SUPABASE_ANON_KEY bilgilerini aldım.
+- Bu bilgileri kodun içine açık yazmak yerine .env dosyasına kaydettim.
+- Güvenlik için tam yetkili service_role anahtarını hiç kullanmadım.
+Ardindan:
+- SQL Editor kısmından iki tablo oluşturdum:
+   journal_entries: Günlük notları, 1-5 arası mod puanları ve tarihleri tutar.
+   weekly_analyses: Yapay zekanın ürettiği haftalık analiz raporlarını saklar.
+sonra
+
+- Her iki tabloda da Row Level Security (RLS) özelliğini açtım.
+- "auth.uid() = user_id" kuralını ekledim. Böylece her kullanıcı sadece kendi yazdığı notları ve kendi analizlerini görebiliyor.
+- Giriş yapmış kullanıcılar (authenticated) için SELECT ve INSERT izinlerini verdim.
+VE
+- Kullanıcı Streamlit arayüzünden kayıt olup giriş yaptığında Supabase Auth bir oturum token'ı verir.
+- Uygulama bu token ile veritabanına bağlanır, notları kaydeder ve son 7 günün notlarını çekip Gemini API'ye göndererek haftalık mod analizi oluşturur.
