@@ -17,5 +17,13 @@ Kullanıcıların günlük notlarını ve 1–5 arası ruh hali (mod) puanların
 ## ⚙️ Kurulum ve Çalıştırma
 
 1. Gerekli kütüphaneleri yükleyin:
-   ```bash
-   pip install -r requirements.txt
+   `pip install -r requirements.txt`
+
+2. `.env.example` dosyasını `.env` olarak kopyalayıp kendi API bilgilerinizi girin:
+   - `SUPABASE_URL=proje_url_adresiniz`
+   - `SUPABASE_ANON_KEY=supabase_anon_anahtariniz`
+   - `GEMINI_API_KEY=gemini_api_anahtariniz`
+   - `GEMINI_MODEL=gemini-3.5-flash-lite`
+
+3. Uygulamayı başlatın:
+   `streamlit run app.py`
